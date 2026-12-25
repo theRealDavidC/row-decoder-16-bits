@@ -11,17 +11,23 @@
 
 void convert_to_binary(uint16_t decimal_address, bool address_wires[ADDRESS_BITS]);
 void row_decoder_16bit(uint16_t address, uint8_t wordlines[NUM_ROWS]);
-uint16_t convert_to_binary(int16_t address);
-
+void convert_to_binary(uint16_t address, bool bits[ADDRESS_BITS]);
 
 int main() {
   
   uint16_t requested_address;
 
- printf("Request a row so as you can activate the wordline to ON: ");
+ printf("Request a row address so as you can activate the wordline to ON: ");
  scanf("%d\n" requested_address);
  
+ /* we need to have two gates AND and NOT gate to work with our input and give an output but what are our input(We just need machine code that represents a certain address */
  
 
  return 0;
+}
+
+void convert_to_binary(uint16_t address, bool bits[ADDRESS_BITS]) {
+    for (int i = 0; i < ADDRESS_BITS; i++) {
+        bits[i] = (address >> i) & 1;
+    }
 }
